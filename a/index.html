@@ -102,7 +102,7 @@
       background-color: #1E40AF;
       margin-right: 8px;
       border-radius: 2px;
-      shrink: 0;
+      flex-shrink: 0;
     }
 
     /* 自定义列表圆点 */
@@ -126,7 +126,7 @@
       background-color: #1E40AF;
     }
 
-    /* 语言切换分段滑块动画 */
+    /* 语言切换分段滑块 */
     .lang-switch-pill {
       position: relative;
       display: inline-flex;
@@ -212,7 +212,6 @@
         border-radius: 0 !important;
       }
 
-      /* 防止标题孤立或单个条目在分页处被生硬切断 */
       .section-title,
       .stage-header,
       .company-header {
@@ -235,16 +234,13 @@
   <!-- 顶部悬浮控制栏（打印时自动隐藏） -->
   <header class="no-print sticky top-0 z-50 backdrop-blur-md bg-slate-900/95 text-white border-b border-slate-700/80 shadow-md">
     <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
-      <!-- 左侧版本徽标 -->
       <div class="flex items-center gap-2.5">
         <span id="uiEditionBadge" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-600/30 text-blue-200 border border-blue-400/40">
           版本 A｜乙方客户侧高阶版（SA / 企业级交付 / TAM）
         </span>
       </div>
 
-      <!-- 右侧操作区（含一键中英文切换开关） -->
       <div class="flex flex-wrap items-center justify-end gap-2 sm:gap-2.5">
-        <!-- 紧凑度切换 -->
         <button
           id="densityToggleBtn"
           type="button"
@@ -257,7 +253,6 @@
           <span id="densityLabel">排版：标准舒适</span>
         </button>
 
-        <!-- 一键复制联系方式 -->
         <button
           type="button"
           onclick="copyContact()"
@@ -269,7 +264,6 @@
           <span id="uiCopyLabel">复制联系方式</span>
         </button>
 
-        <!-- 导出/打印 PDF -->
         <button
           type="button"
           onclick="window.print()"
@@ -281,7 +275,6 @@
           <span id="uiPrintLabel">导出 / 打印 PDF</span>
         </button>
 
-        <!-- 右上角中英文一键切换分段开关 -->
         <div class="lang-switch-pill" role="group" aria-label="Language Switch">
           <button id="btnLangZh" type="button" class="active" onclick="setLanguage('zh')">中文</button>
           <button id="btnLangEn" type="button" onclick="setLanguage('en')">EN</button>
@@ -293,7 +286,7 @@
   <!-- Toast 复制成功提示 -->
   <div id="toast" class="no-print toast-banner bg-slate-900 text-white text-xs px-4 py-2.5 rounded-lg shadow-lg border border-slate-700 flex items-center gap-2">
     <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toastText">已复制：李瑞 | 18128866116 | murizui@gmail.com</span>
+    <span id="toastText">已复制：李瑞 | 18128866116 | muzirui@gmail.com</span>
   </div>
 
   <!-- A4 简历主体容器 -->
@@ -330,7 +323,7 @@
             <svg class="w-3.5 h-3.5 text-blue-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
-            <span id="resEmail">邮箱：murizui@gmail.com</span>
+            <span id="resEmail">邮箱：muzirui@gmail.com</span>
           </span>
         </div>
       </div>
@@ -339,28 +332,24 @@
     <!-- 模块一：个人优势与核心亮点 -->
     <section class="section-block">
       <h2 id="sec1Title" class="section-title text-[15px]">个人优势与核心亮点</h2>
-      <div id="sec1Cards" class="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 gap-2.5">
-        <!-- 由脚本按语言动态渲染，首屏默认注入中文完整内容 -->
-      </div>
+      <div id="sec1Cards" class="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 gap-2.5"></div>
     </section>
 
     <!-- 模块二：核心工作经历 -->
     <section class="section-block">
       <h2 id="sec2Title" class="section-title text-[15px]">核心工作经历</h2>
 
-      <!-- 公司与总衔 -->
       <div class="company-header flex flex-col sm:flex-row sm:items-center sm:justify-between bg-blue-50/80 border border-blue-100 rounded-md px-3 py-1.5 mb-3">
         <div class="font-bold text-slate-900 text-[14px]">
           <span id="compName">腾讯科技（深圳）有限公司</span>
           <span class="font-normal text-slate-400 mx-1">｜</span>
-          <span id="compRole" class="text-blue-800">资深数据库架构运营与企业级交付专家（原腾讯 11 级）</span>
+          <span id="compRole" class="text-blue-800">资深数据库架构运营与企业级交付专家（腾讯 11 级）</span>
         </div>
         <div id="compPeriod" class="text-xs font-semibold text-slate-700 mt-0.5 sm:mt-0 shrink-0">
           2014.04 – 至今
         </div>
       </div>
 
-      <!-- 阶段列表容器 -->
       <div id="expStagesContainer"></div>
     </section>
 
@@ -373,293 +362,291 @@
     <!-- 模块四：教育背景 -->
     <section class="section-block mb-0">
       <h2 id="sec4Title" class="section-title text-[15px]">教育背景</h2>
-      <div class="edu-row flex items-center justify-between px-3 py-1.5 bg-slate-50/70 border border-slate-200/80 rounded-md">
+      <div class="edu-row flex flex-col sm:flex-row sm:items-center sm:justify-between bg-slate-50 border border-slate-200/80 rounded-md px-3 py-2">
         <span id="eduSchool" class="font-bold text-slate-900">福州大学</span>
-        <span id="eduDegree" class="text-slate-700 font-medium">本科 ｜ 理学学士学位</span>
+        <span id="eduDegree" class="text-slate-700 font-medium">本科 · 理学学士学位</span>
       </div>
     </section>
 
   </main>
 
   <script>
-    let currentLang = 'zh';
-    let isCompact = false;
-
     const resumeData = {
       zh: {
-        htmlLang: 'zh-CN',
-        docTitle: '李瑞 - 资深数据库解决方案架构师 / 企业级交付与技术服务专家 / TAM',
-        uiEditionBadge: '版本 A｜乙方客户侧高阶版（SA / 企业级交付 / TAM）',
-        uiDensityStd: '排版：标准舒适',
-        uiDensityCmp: '排版：紧凑省纸',
-        uiCopyLabel: '复制联系方式',
-        uiPrintLabel: '导出 / 打印 PDF',
-        copyString: '李瑞 | 18128866116 | murizui@gmail.com',
-        toastText: '已复制：李瑞 | 18128866116 | murizui@gmail.com',
-        name: '李 瑞',
-        role: '求职意向：资深数据库解决方案架构师 / 企业级交付与技术服务专家 / TAM',
-        location: '深圳',
-        phone: '手机：18128866116',
-        email: '邮箱：murizui@gmail.com',
-        sec1Title: '个人优势与核心亮点',
+        pageTitle: "李瑞 - 资深数据库解决方案架构师 / 企业级交付与技术服务专家 / TAM",
+        uiEditionBadge: "版本 A｜乙方客户侧高阶版（SA / 企业级交付 / TAM）",
+        uiDensityStandard: "排版：标准舒适",
+        uiDensityCompact: "排版：紧凑省纸",
+        uiCopyLabel: "复制联系方式",
+        uiPrintLabel: "导出 / 打印 PDF",
+        contactCopyText: "李瑞 | 18128866116 | muzirui@gmail.com",
+        toastPrefix: "已复制：",
+        name: "李 瑞",
+        role: "求职意向：资深数据库解决方案架构师 / 企业级交付与技术服务专家 / TAM",
+        location: "深圳",
+        phone: "手机：18128866116",
+        email: "邮箱：muzirui@gmail.com",
+        sec1Title: "个人优势与核心亮点",
         highlights: [
-          '<strong class="text-slate-900"><span class="metric-highlight">12 年+</span> 大厂核心数据库实战与企业级交付背景：</strong>兼具顶级互联网核心账务底座稳态运营（甲方深度）与 <span class="metric-highlight">20+ 家</span>金融/政务标杆客户全周期交付（乙方广度）的复合视角，擅长在复杂生产环境与商务技术博弈场景下拿结果。',
-          '<strong class="text-slate-900">金融/政务全生命周期控场力：</strong>覆盖售前架构宣讲、竞品 POC 博弈、生产割接交付、两地三中心容灾演练与售后体系建设；深度对接过工农中交、光大、台州银行、中信信托及国家部委信创项目，具备极强的客户沟通与预期管理能力。',
-          '<strong class="text-slate-900">高难存量迁移与超大规模数据管道专家：</strong>连续 <span class="metric-highlight">5 年</span>主导核心账务平台基础设施平滑迁移与上云，累计裁撤物理服务器 <span class="metric-highlight">1,000+ 台</span>、单批次治理覆盖 <span class="metric-highlight">6,500+</span> 业务端点；自研 Python 多线程数据出库体系，支撑 <span class="metric-highlight">300+</span> 核心报表任务与<span class="metric-highlight">百亿行级</span>单表，出库时效从数小时压降至十余分钟。',
-          '<strong class="text-slate-900">信创生态与体系化赋能能力：</strong>熟悉 MySQL/分布式数据库、Kafka 异构同步、国产信创环境（麒麟 OS/鲲鹏）及 OceanBase/TiDB 等主流架构特性；从零搭建过覆盖近千人次的官方认证培训与主动巡检体系，善用 Python/Shell 结合 AI 高效交付自动化工具。'
+          {
+            title: "12年+大厂核心数据库实战与企业级交付背景",
+            desc: '兼具超大规模核心账务数据库稳态运营经验，以及 <span class="metric-highlight">20+ 家</span>金融/政务标杆客户全周期交付经验，既懂生产底层架构，也熟悉复杂政企项目的推进与落地。'
+          },
+          {
+            title: "金融/政务全周期技术主导能力",
+            desc: "覆盖售前架构交流、竞争性 POC 选型、核心业务割接、两地三中心容灾演练与售后体系建设；深度服务过工农中交、光大、台州银行、中信信托及国家部委信创项目，具备丰富的客户沟通与项目预期管理经验。"
+          },
+          {
+            title: "高难存量迁移与超大规模数据管道经验",
+            desc: '连续 5 年主导核心账务平台基础设施平滑迁移与上云，累计裁撤物理服务器 <span class="metric-highlight">1,000+ 台</span>、单批次治理覆盖 <span class="metric-highlight">6,500+</span> 业务端点；自研 Python 多线程数据出库体系，支撑 <span class="metric-highlight">300+</span> 核心报表任务与<span class="metric-highlight">百亿行级</span>单表，将出库耗时从数小时缩短至十余分钟。'
+          },
+          {
+            title: "信创生态与体系化赋能能力",
+            desc: '熟悉 MySQL 生态、分布式数据库（TDSQL/TBase）、Kafka 异构同步、国产信创环境（麒麟 OS/鲲鹏）及 OceanBase/TiDB 等主流架构特性；从 0 到 1 搭建过覆盖<span class="metric-highlight">近千人次</span>的官方认证培训与主动巡检体系，善用 Python/Shell 结合 AI 辅助提升自动化工具交付效率。'
+          }
         ],
-        sec2Title: '核心工作经历',
-        compName: '腾讯科技（深圳）有限公司',
-        compRole: '资深数据库架构运营与企业级交付专家（原腾讯 11 级）',
-        compPeriod: '2014.04 – 至今',
+        sec2Title: "核心工作经历",
+        compName: "腾讯科技（深圳）有限公司",
+        compRole: "资深数据库架构运营与企业级交付专家（腾讯 11 级）",
+        compPeriod: "2014.04 – 至今",
         stages: [
           {
-            title: '阶段一：核心交易与计费平台数据库治理、平滑上云与数据管道建设',
-            period: '2021.01 – 至今',
+            title: "阶段一：核心交易与计费平台数据库治理、平滑上云与数据管道建设",
+            period: "2021.01 – 至今",
             bullets: [
-              '<strong class="text-slate-900">大规模核心业务平滑迁移与上云（2021–2026）：</strong>统筹公司年度基础设施裁撤与上云在核心计费数据库侧的落地，覆盖分布式数据库、ZooKeeper、Kafka、HDFS 等多组件协同下线。针对业务硬编码 IP、长连接残留、隐蔽直连等典型客户痛点，自研网关日志溯源分析工具与 <code class="text-xs bg-slate-100 px-1 py-0.5 rounded text-slate-800">iptables</code> 流量隔离观察脚本，沉淀“日志溯源 → 灰度切流 → 断链隔离 → 观察销毁”五步标准化 SOP，累计完成 <span class="metric-highlight">1,000+ 台</span>物理节点回收，单批次稳定收敛 <span class="metric-highlight">4,000–6,500+</span> 业务访问端点，连续 <span class="metric-highlight">5 年</span>将跨团队迁移周期控制在 <span class="metric-highlight">6 周</span>内且实现零业务中断。',
-              '<strong class="text-slate-900">跨境/异构集群上云排障与迁移：</strong>负责基于 Kafka 的异构数据库数据同步及跨境（香港）核心实例上云，攻克 DTS 多源同步对齐、旧版网关兼容及切云后 SQL 语法下推异常等生产难题，保障核心账务链路平滑过渡。',
-              '<strong class="text-slate-900">百亿级账务数据出库体系重构：</strong>主导核心交易数据库至大数据分析平台的出库工具与全流程管理，支撑 <span class="metric-highlight">300+</span> 业务对账与总部报表任务（单表最大达<span class="metric-highlight">百亿行级</span>）。通过 Python 多线程并行抽取、自动化数据一致性 Check、快速重出工具及全链路延迟告警，将核心任务出库耗时由<span class="metric-highlight">数小时缩短至十几分钟</span>，彻底消除下游对账时效风险。',
-              '<strong class="text-slate-900">核心业务稳态与风控治理：</strong>深度贴近核心计费业务，负责多版本分布式数据库（TBase、TDSQL 2.0/3.0）整合运营、线上慢 SQL 治理及业务风控防线建设；结合 AI 辅助研发迭代 Python/Shell 运维诊断脚本，持续提升复杂问题定位效率。'
+              '<strong>大规模核心业务平滑迁移与上云（2021-2026）：</strong>统筹公司年度基础设施裁撤与上云在核心计费数据库侧的落地，覆盖分布式数据库、ZooKeeper、Kafka、HDFS 等多组件协同下线。针对业务硬编码 IP、长连接残留、隐蔽直连等存量迁移痛点，自研网关日志溯源分析工具与 iptables 流量隔离观察脚本，沉淀“日志溯源 → 灰度切流 → 断链隔离 → 观察销毁”标准流程，累计完成 <span class="metric-highlight">1,000+ 台</span>物理节点回收，单批次稳定收敛 <span class="metric-highlight">4,000-6,500+</span> 业务访问端点，连续 5 年将跨团队迁移周期控制在 <span class="metric-highlight">6 周内</span>且实现零业务中断。',
+              '<strong>跨境/异构集群上云排障与迁移：</strong>负责基于 Kafka 的异构数据库数据同步及香港跨境核心实例上云，解决 DTS 多源同步对齐、旧版网关兼容及切云后 SQL 语法下推异常等生产问题，保障核心账务链路平稳过渡。',
+              '<strong>百亿级账务数据出库体系重构：</strong>主导核心交易数据库至大数据分析平台的出库工具研发与调度管理，支撑 <span class="metric-highlight">300+</span> 对账与总部报表任务（单表最大达<span class="metric-highlight">百亿行级</span>）。通过 Python 多线程并行抽取、自动化数据一致性 Check、快速重出工具及全链路延迟告警，将核心任务出库耗时由数小时缩短至<span class="metric-highlight">十几分钟</span>，稳定满足下游对账 SLA 要求。',
+              '<strong>核心业务稳态与风控治理：</strong>贴近核心计费业务，负责多版本分布式数据库（TBase、TDSQL 2.0/3.0）整合运营、线上慢 SQL 治理及大流量风控防护；结合 AI 辅助研发迭代 Python/Shell 运维诊断脚本，持续提升复杂问题定位效率。'
             ]
           },
           {
-            title: '阶段二：腾讯云分布式数据库（TDSQL）私有云/专有云全周期交付与生态赋能',
-            period: '2016.10 – 2020.12',
+            title: "阶段二：腾讯云分布式数据库（TDSQL）私有云/专有云全周期交付与生态赋能",
+            period: "2016.10 – 2020.12",
             bullets: [
-              '<strong class="text-slate-900"><span class="metric-highlight">20+</span> 金融与政务标杆项目全栈落地：</strong>主导分布式数据库在银行（工行、农行、中行、交行、光大、台州银行、金谷银行、潍坊银行等）、证券信托保险（深交所、中信信托、安心财险）及政务信创（数字广东、国家医保总局、交通部 ICT 国产化适配）的全流程落地，涵盖架构咨询、资源成本评估、POC 现场测试、核心业务割接与生产调优。',
-              '<strong class="text-slate-900">竞品 POC 博弈与需求引导：</strong>在多个金融大单竞争性 POC 中直面 TiDB、OceanBase 等主流友商，结合国产信创（麒麟/鲲鹏）与各产品架构特性，协助商务与售前团队引导客户优化测试方案、规避架构短板并精准展示高可用与性能优势，显著提升关键标杆项目赢单率。',
-              '<strong class="text-slate-900">主动巡检与生产容灾演练体系建设：</strong>针对私有云客户环境复杂、隐患多发的痛点（前期抽检 <span class="metric-highlight">20+</span> 客户发现 <span class="metric-highlight">65%</span> 存在人为及配置风险），主动发起“客户巡检与生产演练招募计划”。首轮排查修复 <span class="metric-highlight">35+</span> 现网隐患，并牵头完成金谷银行核心生产环境不停服主备切换演练，推动售后模式从“被动救火”升级为“主动防守”。',
-              '<strong class="text-slate-900">技术赋能与官方认证体系从 0 到 1：</strong>主导开发 TDSQL 认证培训Ⅰ期/Ⅱ期完整课程（覆盖架构、高可用容灾、迁移调优、故障排查）及 A/P 分级认证题库与机试标准，亲自授课赋能区域交付团队、生态合作伙伴及客户近千人次，大幅降低交付人员门槛与项目风险。',
-              '<strong class="text-slate-900">客户痛点反哺产品演进：</strong>将一线交付中暴露的高频问题抽象为标准产品需求，推动产研落地多租户程序目录隔离、节点扩缩容版本一致性开关、物理/逻辑混合备份及快速回档等核心产品能力。'
+              '<strong>20+ 金融与政务标杆项目全栈落地：</strong>主导分布式数据库在银行（工行、农行、中行、交行、光大、台州银行、金谷银行、潍坊银行等）、证券信托保险（深交所、中信信托、安心财险）及政务信创（数字广东、国家医保总局、交通部 ICT 国产化适配）的全流程落地，涵盖架构咨询、资源成本评估、POC 现场测试、核心业务割接与生产调优。',
+              '<strong>竞争性 POC 与选型方案引导：</strong>在多个金融大单 POC 中，结合国产信创（麒麟/鲲鹏）要求及 OceanBase、TiDB 等主流分布式数据库架构特性，协助商务与售前团队优化测试方案、清晰呈现高可用与性能优势，有效提升关键标杆项目赢单率。',
+              '<strong>主动巡检与生产容灾演练体系建设：</strong>针对私有云客户环境复杂、配置隐患多发的痛点（前期抽检 20+ 客户发现 <span class="metric-highlight">65%</span> 存在人为及配置风险），发起“客户巡检与生产演练招募计划”。首轮排查修复 <span class="metric-highlight">35+</span> 现网隐患，并牵头完成金谷银行核心生产环境不停服主备切换演练，推动售后模式向主动预防转型。',
+              '<strong>技术赋能与官方认证体系建设：</strong>主导开发 TDSQL 认证培训 I 期/II 期完整课程（覆盖架构、高可用容灾、迁移调优、故障排查）及 A/P 分级认证题库与机试标准，授课赋能区域交付团队、生态合作伙伴及客户<span class="metric-highlight">近千人次</span>，有效降低一线交付门槛与项目风险。',
+              '<strong>一线需求沉淀与产品协同：</strong>将交付现场暴露的高频问题抽象为标准产品需求，推动产研落地多租户程序目录隔离、节点扩缩容版本一致性开关、物理/逻辑混合备份及快速回档等核心能力。'
             ]
           },
           {
-            title: '阶段三：公有云上云落地、国际合规认证与部门级资源治理',
-            period: '2014.04 – 2016.10',
+            title: "阶段三：公有云上云落地、国际合规认证与部门级资源治理",
+            period: "2014.04 – 2016.10",
             bullets: [
-              '<strong class="text-slate-900">公有云架构治理与国际三体系认证：</strong>负责分布式数据库在公有云的架构落地与版本发布治理；核心参与腾讯云金融云 <span class="metric-highlight">ISO9001</span> / <span class="metric-highlight">ISO20000</span> / <span class="metric-highlight">ISO22301</span> 国际三体系认证，主导认证文档编制、灾备恢复预案设计与实战演练，助力腾讯云成为国内首家通过该三项认证的云厂商，获<span class="metric-highlight">事业群总裁奖</span>。',
-              '<strong class="text-slate-900">大规模资源规划与成本治理（FinOps）：</strong>统筹部门级服务器、网络及专线资源调度，基于业务模型编制 2015–2017 年度运营成本预算；负责年度机房设备裁撤、安全扫描与密码库合规管理。'
+              '<strong>公有云架构治理与国际三体系认证：</strong>负责分布式数据库在公有云的架构落地与版本发布治理；核心参与腾讯云金融云 <span class="metric-highlight">ISO9001 / ISO20000 / ISO22301</span> 国际三体系认证，主导认证文档编制、灾备恢复预案设计与实战演练，推动平台成为国内首家通过该三项认证的云厂商，获<span class="metric-highlight">事业群总裁奖</span>。',
+              '<strong>大规模资源规划与成本治理（FinOps）：</strong>统筹部门级服务器、网络及专线资源调度，基于业务模型编制 2015-2017 年度运营成本预算；负责年度机房设备裁撤、安全扫描整改与密码库合规管理。'
             ]
           }
         ],
-        sec3Title: '专业技能矩阵',
+        sec3Title: "专业技能矩阵",
         skills: [
           {
-            tag: '数据库与中间件',
-            desc: '精通 MySQL 体系与分布式数据库架构（TDSQL/TBase）、同城双活/两地三中心高可用容灾、备份回档与 SQL 调优；熟悉 Kafka 异构数据同步、ZooKeeper、HDFS；了解 OceanBase、TiDB 架构特性及国产信创环境（麒麟 OS、鲲鹏）。'
+            category: "数据库与中间件",
+            items: "精通 MySQL 体系与分布式数据库架构（TDSQL/TBase）、同城双活/两地三中心高可用容灾、备份回档与 SQL 调优；熟悉 Kafka 异构数据同步、ZooKeeper、HDFS；了解 OceanBase、TiDB 架构特性及国产信创环境（麒麟 OS、鲲鹏）。"
           },
           {
-            tag: '工程与自动化',
-            desc: '熟练使用 Python、Shell 编写高并发数据处理、日志溯源及自动化巡检工具；熟练运用 AI 辅助编程实现工具快速迭代；熟悉 Linux 系统管理、<code class="text-xs bg-slate-100 px-1 rounded">iptables</code>、LVS/F5、VPC 网络架构。'
+            category: "工程与自动化",
+            items: "熟练使用 Python、Shell 编写高并发数据处理、日志溯源及自动化巡检工具；熟练运用 AI 辅助编程实现运维脚本快速迭代；熟悉 Linux 系统管理、iptables、LVS/F5、VPC 网络架构。"
           },
           {
-            tag: '方法论与合规',
-            desc: '精通 ToB 售前 POC 控场、企业级项目交付管理、ITSM 流程规范、ISO20000/22301 灾备演练体系及技术课程开发讲授。'
+            category: "方法论与合规",
+            items: "熟悉 ToB 售前 POC 推进、企业级项目交付管理、ITSM 流程规范、ISO20000/22301 灾备演练体系及技术课程开发讲授。"
           }
         ],
-        sec4Title: '教育背景',
-        eduSchool: '福州大学',
-        eduDegree: '本科 ｜ 理学学士学位'
+        sec4Title: "教育背景",
+        eduSchool: "福州大学",
+        eduDegree: "本科 · 理学学士学位"
       },
-
       en: {
-        htmlLang: 'en',
-        docTitle: 'Rui Li - Senior Database Solutions Architect / Enterprise Delivery & TAM',
-        uiEditionBadge: 'Version A | Enterprise Solutions Architect / Delivery & TAM',
-        uiDensityStd: 'Layout: Standard',
-        uiDensityCmp: 'Layout: Compact',
-        uiCopyLabel: 'Copy Contact',
-        uiPrintLabel: 'Export / Print PDF',
-        copyString: 'Rui Li | +86 181-2886-6116 | murizui@gmail.com',
-        toastText: 'Copied: Rui Li | +86 181-2886-6116 | murizui@gmail.com',
-        name: 'Rui Li',
-        role: 'Senior Database Solutions Architect / Enterprise Delivery & Technical Account Manager (TAM)',
-        location: 'Shenzhen, China',
-        phone: '+86 181-2886-6116',
-        email: 'murizui@gmail.com',
-        sec1Title: 'Executive Summary & Core Strengths',
+        pageTitle: "Rui Li - Senior Database Solutions Architect / Enterprise Delivery Specialist / TAM",
+        uiEditionBadge: "Edition A | Client-Facing Senior (SA / Enterprise Delivery / TAM)",
+        uiDensityStandard: "Layout: Standard",
+        uiDensityCompact: "Layout: Compact",
+        uiCopyLabel: "Copy Contact",
+        uiPrintLabel: "Export / Print PDF",
+        contactCopyText: "Rui Li | +86 18128866116 | muzirui@gmail.com",
+        toastPrefix: "Copied: ",
+        name: "Rui Li",
+        role: "Target Roles: Senior Database Solutions Architect / Enterprise Delivery Specialist / TAM",
+        location: "Shenzhen, China",
+        phone: "Mobile: +86 18128866116",
+        email: "Email: muzirui@gmail.com",
+        sec1Title: "Executive Summary & Core Strengths",
         highlights: [
-          '<strong class="text-slate-900"><span class="metric-highlight">12+ Years</span> of Mission-Critical Database & Enterprise Delivery Expertise:</strong> Combines Tier-0 core billing platform reliability operations (enterprise customer depth) with end-to-end delivery across <span class="metric-highlight">20+</span> flagship banking, financial, and government accounts (vendor breadth).',
-          '<strong class="text-slate-900">Full-Lifecycle B2B Account Leadership:</strong> Proven track record across pre-sales architecture consulting, competitive POC strategy, core banking cutovers, multi-region disaster recovery (DR) drills, and post-sales service governance for major institutions (ICBC, ABC, BOC, Bank of Communications, Everbright Bank, CITIC Trust, and national ministries).',
-          '<strong class="text-slate-900">Large-Scale Zero-Downtime Migration & Data Pipeline Architect:</strong> Led <span class="metric-highlight">5</span> consecutive years of infrastructure consolidation and cloud migration for core billing systems, decommissioning <span class="metric-highlight">1,000+</span> physical servers and governing up to <span class="metric-highlight">6,500+</span> service endpoints per batch with zero outages; engineered a multi-threaded Python data extraction pipeline supporting <span class="metric-highlight">300+</span> financial reconciliation jobs (up to <span class="metric-highlight">10B+ rows</span> per table), cutting runtime from hours to <span class="metric-highlight">~15 minutes</span>.',
-          '<strong class="text-slate-900">Ecosystem Enablement & Xinchuang (Domestic IT) Fluency:</strong> Deep expertise in MySQL, distributed databases, Kafka heterogeneous replication, domestic architectures (Kylin OS, Kunpeng), and competitive landscapes (OceanBase, TiDB); built an official certification and training program from scratch reaching <span class="metric-highlight">~1,000</span> engineers and partners.'
+          {
+            title: "12+ Years Core Database Ops & Enterprise Delivery",
+            desc: 'Combines large-scale core billing database operations with end-to-end delivery across <span class="metric-highlight">20+</span> flagship financial and government accounts, bridging deep infrastructure expertise with complex enterprise project execution.'
+          },
+          {
+            title: "Full-Lifecycle Financial & Gov Tech Leadership",
+            desc: "Experienced across pre-sales architecture briefings, competitive POC evaluations, core production cutovers, 2-city 3-DC DR drills, and post-sales governance for major banks (ICBC, ABC, BOC, BoCom, Everbright, Taizhou Bank), CITIC Trust, and national ministries."
+          },
+          {
+            title: "Complex Migration & 10B-Row Data Pipelines",
+            desc: 'Led 5 consecutive annual cloud migrations decommissioning <span class="metric-highlight">1,000+</span> physical servers and <span class="metric-highlight">6,500+</span> endpoints per batch with zero downtime; built multi-threaded Python extraction pipelines supporting <span class="metric-highlight">300+</span> billing reports and <span class="metric-highlight">10B-row</span> tables, cutting runtime from hours to ~15 minutes.'
+          },
+          {
+            title: "Xinchuang Ecosystem & Scalable Enablement",
+            desc: 'Proficient in MySQL, distributed DBs (TDSQL/TBase), Kafka sync, domestic Xinchuang stacks (Kylin OS/Kunpeng), and OceanBase/TiDB architectures; built certification & proactive inspection programs training <span class="metric-highlight">~1,000</span> engineers.'
+          }
         ],
-        sec2Title: 'Professional Experience',
-        compName: 'Tencent Technology (Shenzhen) Co., Ltd.',
-        compRole: 'Senior Database Operations & Enterprise Delivery Specialist (Tencent Level 11)',
-        compPeriod: 'Apr 2014 – Present',
+        sec2Title: "Professional Experience",
+        compName: "Tencent Technology (Shenzhen) Co., Ltd.",
+        compRole: "Senior Database Architecture & Enterprise Delivery Specialist (Tencent Level 11)",
+        compPeriod: "Apr 2014 – Present",
         stages: [
           {
-            title: 'Phase I: Core Billing Database Governance, Cloud Migration & Data Pipeline Engineering',
-            period: 'Jan 2021 – Present',
+            title: "Stage 1: Core Billing Database Governance, Cloud Migration & Data Pipelines",
+            period: "Jan 2021 – Present",
             bullets: [
-              '<strong class="text-slate-900">Large-Scale Smooth Migration & Infrastructure Decommissioning (2021–2026):</strong> Directed annual server consolidation and cloud migration across distributed databases, ZooKeeper, Kafka, and HDFS. Solved complex legacy dependencies (hardcoded IPs, persistent connections, undocumented direct queries) by developing custom gateway log-tracing tools and <code class="text-xs bg-slate-100 px-1 py-0.5 rounded text-slate-800">iptables</code> traffic-isolation scripts. Standardized a 5-step cutover SOP (Log Tracing → Canary Routing → Connection Draining → Isolation Observation → Decommission), reclaiming <span class="metric-highlight">1,000+</span> physical nodes and converging <span class="metric-highlight">4,000–6,500+</span> endpoints per batch within <span class="metric-highlight">6-week</span> windows with zero service disruption.',
-              '<strong class="text-slate-900">Cross-Border & Heterogeneous Cloud Migration:</strong> Led Kafka-based heterogeneous replication and cross-border (Hong Kong) core cluster cloud migrations, resolving DTS multi-source sync alignment, legacy proxy compatibility, and post-migration SQL pushdown anomalies.',
-              '<strong class="text-slate-900">10-Billion-Row Financial Data Extraction Pipeline:</strong> Architected the extraction workflow and tooling from core transactional databases to the big data analytics platform for <span class="metric-highlight">300+</span> daily reconciliation and executive reporting tasks (single tables up to <span class="metric-highlight">10B+ rows</span>). Implemented Python multi-threaded parallel extraction, automated data-integrity checks, rapid re-run utilities, and SLA delay alerting, compressing batch runtime from several hours to <span class="metric-highlight">~15 minutes</span>.',
-              '<strong class="text-slate-900">Core Production Stability & Risk Governance:</strong> Managed multi-engine distributed database operations (TBase, TDSQL 2.0/3.0), slow SQL optimization, and traffic risk controls for core billing systems; leveraged AI-assisted development to rapidly iterate Python/Shell diagnostic tooling.'
+              '<strong>Large-Scale Smooth Cloud Migration (2021–2026):</strong> Directed annual physical server decommissioning and cloud migration for core billing databases and周邊 clusters (ZooKeeper, Kafka, HDFS). Built custom gateway log parsers and iptables traffic-isolation scripts to resolve hard-coded IPs and persistent connections, establishing a 5-step SOP that retired <span class="metric-highlight">1,000+</span> physical nodes and converged <span class="metric-highlight">4,000–6,500+</span> endpoints per batch within <span class="metric-highlight">6 weeks</span> with zero service disruption.',
+              '<strong>Cross-Border & Heterogeneous Migration:</strong> Led Kafka-based heterogeneous database sync and Hong Kong cross-border cloud migration, resolving DTS multi-source alignment, legacy gateway compatibility, and post-migration SQL pushdown issues.',
+              '<strong>10-Billion-Row Data Extraction Platform:</strong> Architected Python multi-threaded extraction pipelines from core billing DBs to big data platforms, supporting <span class="metric-highlight">300+</span> reconciliation and HQ reporting jobs (up to <span class="metric-highlight">10B rows</span>/table). Added automated consistency checks, rapid rerun tools, and end-to-end lag alerts, reducing runtime from hours to <span class="metric-highlight">~15 minutes</span>.',
+              '<strong>Core Reliability & Risk Governance:</strong> Managed multi-engine distributed databases (TBase, TDSQL 2.0/3.0), root-cause slow SQL optimization, and high-traffic risk protection; leveraged AI-assisted Python/Shell scripting to accelerate diagnostics.'
             ]
           },
           {
-            title: 'Phase II: Private/Dedicated Cloud Enterprise Delivery & Ecosystem Enablement',
-            period: 'Oct 2016 – Dec 2020',
+            title: "Stage 2: Tencent Cloud TDSQL Private/Dedicated Cloud Delivery & Ecosystem Enablement",
+            period: "Oct 2016 – Dec 2020",
             bullets: [
-              '<strong class="text-slate-900"><span class="metric-highlight">20+</span> Flagship Financial & Government Deployments:</strong> Spearheaded end-to-end delivery (architecture sizing, POC benchmarking, production cutover, and performance tuning) for major banks (ICBC, ABC, BOC, BoCom, Everbright, Taizhou Bank, Jingu Bank, Weifang Bank), securities/insurance firms (SZSE, CITIC Trust, Anxin P&C), and government ministries (Digital Guangdong, National Healthcare Security Administration, Ministry of Transport).',
-              '<strong class="text-slate-900">Competitive POC Strategy & Technical Positioning:</strong> Led technical benchmarking against TiDB and OceanBase in high-stakes financial bids; tailored POC test plans to highlight high-availability and performance strengths across Xinchuang (Kylin/Kunpeng) stacks, driving key enterprise wins.',
-              '<strong class="text-slate-900">Proactive Health Check & Production DR Drill Program:</strong> Addressed high operational risk in private cloud environments (initial audit of <span class="metric-highlight">20+</span> clients revealed <span class="metric-highlight">65%</span> had configuration/human risks) by launching a proactive inspection and DR drill program. Resolved <span class="metric-highlight">35+</span> latent production issues in Wave 1 and led live, zero-downtime primary/standby failover drills at Jingu Bank, shifting post-sales support from reactive firefighting to proactive prevention.',
-              '<strong class="text-slate-900">Official Training & Certification System (0 to 1):</strong> Designed the Phase I & II TDSQL certification curriculum (architecture, HA/DR, migration tuning, troubleshooting) and Associate/Professional exam banks; trained and certified <span class="metric-highlight">~1,000</span> regional delivery engineers, partners, and client DBAs.',
-              '<strong class="text-slate-900">Productization of Field Insights:</strong> Translated recurring field challenges into core product features, driving R&D delivery of multi-tenant binary isolation, version-consistency switches during node scaling, and rate-limited physical/logical backup with rapid point-in-time recovery.'
+              '<strong>20+ Flagship Financial & Gov Deployments:</strong> Delivered full-lifecycle TDSQL implementations (architecture consulting, sizing, POC, cutover, tuning) for major banks (ICBC, ABC, BOC, BoCom, Everbright, Taizhou Bank, Jingu Bank), SZSE, CITIC Trust, Digital Guangdong, and National Healthcare Security Administration.',
+              '<strong>Competitive POC & Solution Guidance:</strong> Supported major financial POCs by aligning Xinchuang (Kylin/Kunpeng) requirements with distributed DB architectures (including comparisons with OceanBase and TiDB), optimizing test plans to showcase HA and performance advantages.',
+              '<strong>Proactive Inspection & Production DR Drills:</strong> Addressed high configuration risk in private clouds (<span class="metric-highlight">65%</span> risk rate found in initial 20+ client audits) by launching a proactive inspection & drill initiative—remediating <span class="metric-highlight">35+</span> production hazards and leading zero-downtime primary/standby switchover drills for Jingu Bank.',
+              '<strong>Official Certification & Training Program:</strong> Designed TDSQL Level I/II curricula, A/P exam banks, and hands-on lab standards, training <span class="metric-highlight">~1,000</span> regional delivery engineers, partners, and clients.',
+              '<strong>Field Feedback to Product Roadmap:</strong> Distilled recurring delivery pain points into R&D requirements, driving multi-tenant directory isolation, version-consistency toggles during scaling, and hybrid physical/logical backup with fast PITR.'
             ]
           },
           {
-            title: 'Phase III: Public Cloud Launch, ISO Compliance & FinOps Resource Governance',
-            period: 'Apr 2014 – Oct 2016',
+            title: "Stage 3: Public Cloud Launch, ISO Compliance & Resource FinOps",
+            period: "Apr 2014 – Oct 2016",
             bullets: [
-              '<strong class="text-slate-900">Public Cloud Launch & ISO Triple-Certification:</strong> Managed distributed database rollout and release governance on Tencent Cloud; played a core role in achieving <span class="metric-highlight">ISO 9001</span>, <span class="metric-highlight">ISO 20000</span>, and <span class="metric-highlight">ISO 22301</span> (Business Continuity) certifications for Financial Cloud—authoring compliance documentation and executing DR recovery drills to make Tencent Cloud the first domestic provider certified across all three standards (<span class="metric-highlight">BG President\'s Award</span>).',
-              '<strong class="text-slate-900">Capacity Planning & FinOps Cost Control:</strong> Managed department-wide server, network, and leased-line capacity planning; formulated 2015–2017 annual operating budgets and led annual data center decommissioning and security/credential compliance.'
+              '<strong>Public Cloud Launch & ISO Triple Certification:</strong> Led distributed DB public cloud rollout and release governance; served as core lead for Tencent Financial Cloud <span class="metric-highlight">ISO9001 / ISO20000 / ISO22301</span> certifications, authoring BCM/DR plans and drills to become the first certified cloud vendor in China (<span class="metric-highlight">BG President Award</span>).',
+              '<strong>Resource Planning & FinOps:</strong> Managed department-wide server, network, and leased-line capacity planning, 2015–2017 OPEX budgeting, annual hardware retirement, and security compliance.'
             ]
           }
         ],
-        sec3Title: 'Technical & Leadership Skills',
+        sec3Title: "Technical Skills Matrix",
         skills: [
           {
-            tag: 'Databases & Middleware',
-            desc: 'MySQL Ecosystem, Distributed Databases (TDSQL/TBase), Active-Active & 2-Location-3-Center HA/DR, Backup/PITR, SQL Tuning, Kafka Heterogeneous Sync, ZooKeeper, HDFS; familiar with OceanBase, TiDB, and Kylin OS / Kunpeng stacks.'
+            category: "Databases & Middleware",
+            items: "MySQL ecosystem, Distributed DBs (TDSQL/TBase), Active-Active & 2-City 3-DC DR, Backup/PITR & SQL Tuning; Kafka heterogeneous sync, ZooKeeper, HDFS; familiar with OceanBase, TiDB, and Xinchuang (Kylin OS, Kunpeng)."
           },
           {
-            tag: 'Engineering & Automation',
-            desc: 'Python (multi-threaded data & diagnostic tools), Shell Scripting, AI-Assisted Tooling Development, Linux Administration, <code class="text-xs bg-slate-100 px-1 rounded">iptables</code>, LVS/F5, VPC & DNS Governance.'
+            category: "Engineering & Automation",
+            items: "Python & Shell for high-concurrency data processing, log tracing, and automated inspection; AI-assisted scripting; Linux tuning, iptables, LVS/F5, VPC networking."
           },
           {
-            tag: 'Enterprise Delivery & Governance',
-            desc: 'Competitive POC Strategy, B2B Project Delivery, ITSM, ISO 20000/22301 DR Drills, Technical Curriculum Design & Enablement.'
+            category: "Methodology & Compliance",
+            items: "Enterprise B2B pre-sales POC, full-cycle delivery management, ITSM processes, ISO20000/22301 DR drill frameworks, technical curriculum design."
           }
         ],
-        sec4Title: 'Education',
-        eduSchool: 'Fuzhou University',
-        eduDegree: 'Bachelor of Science (B.Sc.)'
+        sec4Title: "Education",
+        eduSchool: "Fuzhou University",
+        eduDegree: "Bachelor of Science (B.S.)"
       }
     };
 
-    function renderResume(lang) {
-      const d = resumeData[lang];
-      document.documentElement.lang = d.htmlLang;
-      document.title = d.docTitle;
+    let currentLang = "zh";
+    let isCompact = false;
+    let toastTimer = null;
 
-      // 更新顶部控制栏文案
-      document.getElementById('uiEditionBadge').textContent = d.uiEditionBadge;
-      document.getElementById('densityLabel').textContent = isCompact ? d.uiDensityCmp : d.uiDensityStd;
-      document.getElementById('uiCopyLabel').textContent = d.uiCopyLabel;
-      document.getElementById('uiPrintLabel').textContent = d.uiPrintLabel;
-      document.getElementById('toastText').textContent = d.toastText;
+    function renderResume() {
+      const d = resumeData[currentLang];
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      document.title = d.pageTitle;
 
-      // 更新头部信息
-      document.getElementById('resName').textContent = d.name;
-      document.getElementById('resRole').textContent = d.role;
-      document.getElementById('resLocation').textContent = d.location;
-      document.getElementById('resPhone').textContent = d.phone;
-      document.getElementById('resEmail').textContent = d.email;
+      document.getElementById("uiEditionBadge").textContent = d.uiEditionBadge;
+      document.getElementById("densityLabel").textContent = isCompact ? d.uiDensityCompact : d.uiDensityStandard;
+      document.getElementById("uiCopyLabel").textContent = d.uiCopyLabel;
+      document.getElementById("uiPrintLabel").textContent = d.uiPrintLabel;
 
-      // 更新板块一
-      document.getElementById('sec1Title').textContent = d.sec1Title;
-      const sec1Cards = document.getElementById('sec1Cards');
-      sec1Cards.innerHTML = d.highlights.map(item => `
-        <div class="highlight-card bg-slate-50/90 border border-slate-200/90 border-l-[3px] border-l-blue-800 rounded-r-md px-3 py-2">
-          <p class="text-justify">${item}</p>
+      document.getElementById("resName").textContent = d.name;
+      document.getElementById("resRole").textContent = d.role;
+      document.getElementById("resLocation").textContent = d.location;
+      document.getElementById("resPhone").textContent = d.phone;
+      document.getElementById("resEmail").textContent = d.email;
+
+      document.getElementById("sec1Title").textContent = d.sec1Title;
+      document.getElementById("sec1Cards").innerHTML = d.highlights.map(item => `
+        <div class="highlight-card bg-slate-50/90 border border-slate-200/80 rounded-md p-2.5">
+          <div class="font-bold text-slate-900 mb-1 text-[13px]">${item.title}</div>
+          <p class="text-slate-700 text-[12.5px] leading-relaxed text-justify">${item.desc}</p>
         </div>
-      `).join('');
+      `).join("");
 
-      // 更新板块二
-      document.getElementById('sec2Title').textContent = d.sec2Title;
-      document.getElementById('compName').textContent = d.compName;
-      document.getElementById('compRole').textContent = d.compRole;
-      document.getElementById('compPeriod').textContent = d.compPeriod;
+      document.getElementById("sec2Title").textContent = d.sec2Title;
+      document.getElementById("compName").textContent = d.compName;
+      document.getElementById("compRole").textContent = d.compRole;
+      document.getElementById("compPeriod").textContent = d.compPeriod;
 
-      const expContainer = document.getElementById('expStagesContainer');
-      expContainer.innerHTML = d.stages.map((st, idx) => `
-        <div class="exp-stage ${idx === d.stages.length - 1 ? 'mb-0' : ''}">
+      document.getElementById("expStagesContainer").innerHTML = d.stages.map(stage => `
+        <div class="exp-stage">
           <div class="stage-header flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1.5">
-            <h3 class="font-bold text-slate-900 text-[13.8px]">${st.title}</h3>
-            <span class="text-xs font-medium text-slate-500 shrink-0">${st.period}</span>
+            <h3 class="font-bold text-slate-900 text-[13.5px]">${stage.title}</h3>
+            <span class="text-xs font-medium text-slate-500 shrink-0">${stage.period}</span>
           </div>
           <ul class="bullet-list text-slate-700">
-            ${st.bullets.map(b => `<li>${b}</li>`).join('')}
+            ${stage.bullets.map(b => `<li>${b}</li>`).join("")}
           </ul>
         </div>
-      `).join('');
+      `).join("");
 
-      // 更新板块三
-      document.getElementById('sec3Title').textContent = d.sec3Title;
-      const skillsContainer = document.getElementById('skillsContainer');
-      skillsContainer.innerHTML = d.skills.map(sk => `
-        <div class="skill-row flex flex-col sm:flex-row sm:items-baseline gap-1.5 bg-slate-50/70 border border-slate-200/80 rounded-md px-3 py-1.5">
-          <span class="inline-block shrink-0 px-2 py-0.5 rounded text-xs font-semibold bg-blue-50 text-blue-900 border border-blue-200">
-            ${sk.tag}
-          </span>
-          <p class="text-slate-700">${sk.desc}</p>
+      document.getElementById("sec3Title").textContent = d.sec3Title;
+      document.getElementById("skillsContainer").innerHTML = d.skills.map(s => `
+        <div class="skill-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 bg-slate-50/70 border border-slate-200/70 rounded-md px-3 py-1.5">
+          <span class="font-bold text-blue-900 text-[13px] sm:w-36 shrink-0">${s.category}</span>
+          <span class="text-slate-700 text-[12.8px] leading-relaxed">${s.items}</span>
         </div>
-      `).join('');
+      `).join("");
 
-      // 更新板块四
-      document.getElementById('sec4Title').textContent = d.sec4Title;
-      document.getElementById('eduSchool').textContent = d.eduSchool;
-      document.getElementById('eduDegree').textContent = d.eduDegree;
+      document.getElementById("sec4Title").textContent = d.sec4Title;
+      document.getElementById("eduSchool").textContent = d.eduSchool;
+      document.getElementById("eduDegree").textContent = d.eduDegree;
+
+      document.getElementById("btnLangZh").classList.toggle("active", currentLang === "zh");
+      document.getElementById("btnLangEn").classList.toggle("active", currentLang === "en");
     }
 
     function setLanguage(lang) {
       currentLang = lang;
-      document.getElementById('btnLangZh').classList.toggle('active', lang === 'zh');
-      document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
-      renderResume(lang);
+      renderResume();
     }
 
     function toggleDensity() {
-      const sheet = document.getElementById('resumeSheet');
-      const d = resumeData[currentLang];
       isCompact = !isCompact;
-      if (isCompact) {
-        sheet.classList.remove('mode-standard');
-        sheet.classList.add('mode-compact');
-        document.getElementById('densityLabel').textContent = d.uiDensityCmp;
-      } else {
-        sheet.classList.remove('mode-compact');
-        sheet.classList.add('mode-standard');
-        document.getElementById('densityLabel').textContent = d.uiDensityStd;
-      }
+      const sheet = document.getElementById("resumeSheet");
+      sheet.classList.toggle("mode-compact", isCompact);
+      sheet.classList.toggle("mode-standard", !isCompact);
+      renderResume();
     }
 
     function copyContact() {
-      const text = resumeData[currentLang].copyString;
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast();
-      } catch (err) {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(text).then(showToast);
-        }
-      } finally {
-        document.body.removeChild(textarea);
+      const d = resumeData[currentLang];
+      const text = d.contactCopyText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(d.toastPrefix + text));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(d.toastPrefix + text);
       }
     }
 
-    let toastTimer = null;
-    function showToast() {
-      const toast = document.getElementById('toast');
-      toast.classList.add('show');
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      toast.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2500);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
-    // 初始化渲染中文版本
-    renderResume('zh');
+    renderResume();
   </script>
 </body>
 </html>
