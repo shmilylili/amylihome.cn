@@ -221,6 +221,7 @@
 
       .highlight-card,
       .bullet-list li,
+      .early-exp-block,
       .skill-row,
       .edu-row {
         break-inside: avoid;
@@ -335,7 +336,7 @@
       <div id="sec1Cards" class="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 gap-2.5"></div>
     </section>
 
-    <!-- 模块二：核心工作经历 -->
+    <!-- 模块二：核心工作经历 + 早期工作经历 -->
     <section class="section-block">
       <h2 id="sec2Title" class="section-title text-[15px]">核心工作经历</h2>
 
@@ -351,6 +352,15 @@
       </div>
 
       <div id="expStagesContainer"></div>
+
+      <!-- 第二层：早期工作经历（紧凑展示） -->
+      <div class="early-exp-block mt-3 bg-slate-50/80 border border-slate-200/80 rounded-md px-3 py-2">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-1 mb-1.5">
+          <span id="earlyExpTitle" class="text-[12.5px] font-bold text-slate-700">早期工作经历</span>
+          <span id="earlyExpRange" class="text-[11.5px] font-medium text-slate-400">2006.07 – 2014.03</span>
+        </div>
+        <div id="earlyExpContainer" class="space-y-1"></div>
+      </div>
     </section>
 
     <!-- 模块三：专业技能矩阵 -->
@@ -440,6 +450,14 @@
             ]
           }
         ],
+        earlyExpTitle: "早期工作经历",
+        earlyExpRange: "2006.07 – 2014.03",
+        earlyExperiences: [
+          { company: "腾讯公司", role: "网络平台部 · 监控中心", period: "2011.10 – 2014.03" },
+          { company: "深圳市安络科技有限公司", role: "通用安全部 · 高级安全工程师", period: "2010.08 – 2011.10" },
+          { company: "福州恒科", role: "学术部 · 讲师", period: "2009.06 – 2010.07" },
+          { company: "福抗药业", role: "药物合成生产车间 · 生产管理", period: "2006.07 – 2008.11" }
+        ],
         sec3Title: "专业技能矩阵",
         skills: [
           {
@@ -492,7 +510,7 @@
             desc: 'Proficient in MySQL, distributed DBs (TDSQL/TBase), Kafka sync, domestic Xinchuang stacks (Kylin OS/Kunpeng), and OceanBase/TiDB architectures; built certification & proactive inspection programs training <span class="metric-highlight">~1,000</span> engineers.'
           }
         ],
-        sec2Title: "Professional Experience",
+        sec2Title: "Core Professional Experience",
         compName: "Tencent Technology (Shenzhen) Co., Ltd.",
         compRole: "Senior Database Architecture & Enterprise Delivery Specialist (Tencent Level 11)",
         compPeriod: "Apr 2014 – Present",
@@ -526,6 +544,14 @@
               '<strong>Resource Planning & FinOps:</strong> Managed department-wide server, network, and leased-line capacity planning, 2015–2017 OPEX budgeting, annual hardware retirement, and security compliance.'
             ]
           }
+        ],
+        earlyExpTitle: "Earlier Experience",
+        earlyExpRange: "Jul 2006 – Mar 2014",
+        earlyExperiences: [
+          { company: "Tencent", role: "Network Platform Dept. · Monitoring Center", period: "Oct 2011 – Mar 2014" },
+          { company: "Shenzhen Anluo Technology Co., Ltd.", role: "General Security Dept. · Senior Security Engineer", period: "Aug 2010 – Oct 2011" },
+          { company: "Fuzhou Hengke", role: "Academic Dept. · Lecturer", period: "Jun 2009 – Jul 2010" },
+          { company: "Fukang Pharmaceutical", role: "Chemical Synthesis Workshop · Production Management", period: "Jul 2006 – Nov 2008" }
         ],
         sec3Title: "Technical Skills Matrix",
         skills: [
@@ -593,60 +619,13 @@
         </div>
       `).join("");
 
-      document.getElementById("sec3Title").textContent = d.sec3Title;
-      document.getElementById("skillsContainer").innerHTML = d.skills.map(s => `
-        <div class="skill-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 bg-slate-50/70 border border-slate-200/70 rounded-md px-3 py-1.5">
-          <span class="font-bold text-blue-900 text-[13px] sm:w-36 shrink-0">${s.category}</span>
-          <span class="text-slate-700 text-[12.8px] leading-relaxed">${s.items}</span>
-        </div>
-      `).join("");
-
-      document.getElementById("sec4Title").textContent = d.sec4Title;
-      document.getElementById("eduSchool").textContent = d.eduSchool;
-      document.getElementById("eduDegree").textContent = d.eduDegree;
-
-      document.getElementById("btnLangZh").classList.toggle("active", currentLang === "zh");
-      document.getElementById("btnLangEn").classList.toggle("active", currentLang === "en");
-    }
-
-    function setLanguage(lang) {
-      currentLang = lang;
-      renderResume();
-    }
-
-    function toggleDensity() {
-      isCompact = !isCompact;
-      const sheet = document.getElementById("resumeSheet");
-      sheet.classList.toggle("mode-compact", isCompact);
-      sheet.classList.toggle("mode-standard", !isCompact);
-      renderResume();
-    }
-
-    function copyContact() {
-      const d = resumeData[currentLang];
-      const text = d.contactCopyText;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(d.toastPrefix + text));
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast(d.toastPrefix + text);
-      }
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      document.getElementById("toastText").textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
-    }
-
-    renderResume();
-  </script>
-</body>
-</html>
+      document.getElementById("earlyExpTitle").textContent = d.earlyExpTitle;
+      document.getElementById("earlyExpRange").textContent = d.earlyExpRange;
+      document.getElementById("earlyExpContainer").innerHTML = d.earlyExperiences.map(item => `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 text-[12.2px] text-slate-600">
+          <div>
+            <span class="font-semibold text-slate-800">${item.company}</span>
+            <span class="text-slate-300 mx-1.5">｜</span>
+            <span>${item.role}</span>
+          </div>
+          <span class="text-
