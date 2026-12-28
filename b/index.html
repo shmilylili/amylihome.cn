@@ -221,6 +221,7 @@
 
       .highlight-card,
       .bullet-list li,
+      .early-exp-block,
       .skill-row,
       .edu-row {
         break-inside: avoid;
@@ -335,9 +336,9 @@
       <div id="sec1Cards" class="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 gap-2.5"></div>
     </section>
 
-    <!-- 模块二：工作经历 -->
+    <!-- 模块二：核心工作经历 + 早期工作经历 -->
     <section class="section-block">
-      <h2 id="sec2Title" class="section-title text-[15px]">工作经历</h2>
+      <h2 id="sec2Title" class="section-title text-[15px]">核心工作经历</h2>
 
       <div class="company-header flex flex-col sm:flex-row sm:items-center sm:justify-between bg-blue-50/80 border border-blue-100 rounded-md px-3 py-1.5 mb-3">
         <div class="font-bold text-slate-900 text-[14px]">
@@ -351,6 +352,15 @@
       </div>
 
       <div id="expStagesContainer"></div>
+
+      <!-- 第二层：早期工作经历（紧凑展示） -->
+      <div class="early-exp-block mt-3 bg-slate-50/80 border border-slate-200/80 rounded-md px-3 py-2">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-1 mb-1.5">
+          <span id="earlyExpTitle" class="text-[12.5px] font-bold text-slate-700">早期工作经历</span>
+          <span id="earlyExpRange" class="text-[11.5px] font-medium text-slate-400">2006.07 – 2014.03</span>
+        </div>
+        <div id="earlyExpContainer" class="space-y-1"></div>
+      </div>
     </section>
 
     <!-- 模块三：核心技术栈 -->
@@ -405,7 +415,7 @@
             desc: '核心参与 <span class="metric-highlight">ISO9001 / ISO20000 / ISO22301</span> 业务连续性国际认证及银行生产级不停服容灾演练；善用 Python/Shell 结合 AI 构建自动化诊断、隔离与校验工具链。'
           }
         ],
-        sec2Title: "工作经历",
+        sec2Title: "核心工作经历",
         compName: "腾讯科技（深圳）有限公司",
         compRole: "资深数据库 SRE 与架构治理专家（腾讯 11 级）",
         compPeriod: "2014.04 – 至今",
@@ -437,6 +447,14 @@
               '<strong>资源成本建模与安全合规：</strong>负责部门级服务器、网络及专线资源规划与 2015-2017 年度运营成本预算编制；主导年度设备裁撤、安全扫描整改及密码库安全治理。'
             ]
           }
+        ],
+        earlyExpTitle: "早期工作经历",
+        earlyExpRange: "2006.07 – 2014.03",
+        earlyExperiences: [
+          { company: "腾讯公司", role: "网络平台部 · 监控中心", period: "2011.10 – 2014.03" },
+          { company: "深圳市安络科技有限公司", role: "通用安全部 · 高级安全工程师", period: "2010.08 – 2011.10" },
+          { company: "福州恒科", role: "学术部 · 讲师", period: "2009.06 – 2010.07" },
+          { company: "福抗药业", role: "药物合成生产车间 · 生产管理", period: "2006.07 – 2008.11" }
         ],
         sec3Title: "核心技术栈",
         skills: [
@@ -490,7 +508,7 @@
             desc: 'Core lead for <span class="metric-highlight">ISO9001 / ISO20000 / ISO22301</span> business continuity certifications and zero-downtime bank DR drills; skilled in Python/Shell and AI-assisted diagnostic toolchains.'
           }
         ],
-        sec2Title: "Work Experience",
+        sec2Title: "Core Work Experience",
         compName: "Tencent Technology (Shenzhen) Co., Ltd.",
         compRole: "Senior Database SRE & Architecture Governance Specialist (Tencent Level 11)",
         compPeriod: "Apr 2014 – Present",
@@ -499,150 +517,4 @@
             title: "1. Core Billing Database Reliability, Cloud Migration & Data Pipeline Governance",
             period: "Jan 2021 – Present",
             bullets: [
-              '<strong>Annual Server Decommissioning & Cloud Migration (FinOps):</strong> Directed annual physical server retirement across distributed DBs, ZooKeeper, Kafka, HDFS, and PowerDNS, reclaiming <span class="metric-highlight">1,000+</span> physical nodes over 5 years. Built gateway log analyzers and iptables traffic-isolation scripts to establish a 5-step SOP, converging <span class="metric-highlight">4,000–6,500+</span> endpoints per batch within <span class="metric-highlight">6 weeks</span> with zero outages.',
-              '<strong>Cross-Border Cloud Cutover:</strong> Led Hong Kong cluster cloud migration, resolving DTS cross-source sync alignment, legacy gateway compatibility, and post-cutover SQL execution plan/pushdown anomalies.',
-              '<strong>10B-Row Billing Data Extraction Pipeline (10x+ Faster):</strong> Developed and operated extraction pipelines from core billing DBs to big data platforms for <span class="metric-highlight">300+</span> reconciliation and reporting jobs (peak <span class="metric-highlight">10B rows</span>/table). Implemented Python multi-threaded extraction, automated data checks, one-click reruns, and lag alerts, reducing runtime from hours to <span class="metric-highlight">~15 minutes</span>.',
-              '<strong>Multi-Engine Governance & Heterogeneous Sync:</strong> Operated TBase and TDSQL 2.0/3.0 clusters, driving slow SQL root-cause governance, high-traffic protection, and Kafka-based heterogeneous migrations; continuously built AI-assisted diagnostic scripts.'
-            ]
-          },
-          {
-            title: "2. Distributed Database (TDSQL) Financial-Grade Architecture, DR & Reliability",
-            period: "Oct 2016 – Dec 2020",
-            bullets: [
-              '<strong>HA Architecture & Multi-Tenant Reliability:</strong> Partnered with R&D to eliminate version-conflict risks in multi-tenant and scaling scenarios via runtime/package directory separation, version-consistency switches, and a comprehensive backup/PITR protection framework.',
-              '<strong>Financial DR Drills & Proactive Inspection:</strong> Designed Active-Active and 2-City 3-DC DR architectures for <span class="metric-highlight">20+</span> banking, securities, insurance, and government clients. Addressed private cloud operational risks (<span class="metric-highlight">65%</span> audit risk rate) by instituting regular proactive inspections and zero-downtime switchover drills (e.g., Jingu Bank core DB), significantly reducing production incidents.',
-              '<strong>Standardization & Engineering Enablement:</strong> Authored deployment standards, escalation runbooks, and tiered certification frameworks, training and certifying <span class="metric-highlight">~1,000</span> operations and delivery engineers.'
-            ]
-          },
-          {
-            title: "3. Cloud Database Launch, ISO Business Continuity & Capacity FinOps",
-            period: "Apr 2014 – Oct 2016",
-            bullets: [
-              '<strong>ISO Triple Certification & DR Framework:</strong> Led distributed DB public cloud operations; served as core owner for Financial Cloud <span class="metric-highlight">ISO9001 / ISO20000 / ISO22301</span> certifications, independently authoring BCM/DR documentation and live drills—making the platform the first certified cloud vendor in China (<span class="metric-highlight">BG President Award</span>).',
-              '<strong>Capacity Modeling & Security Compliance:</strong> Managed department-level server, network, and leased-line planning, 2015–2017 OPEX budgeting, annual hardware retirement, and password vault security governance.'
-            ]
-          }
-        ],
-        sec3Title: "Core Technical Stack",
-        skills: [
-          {
-            category: "Database & HA",
-            items: "MySQL ecosystem, Distributed DBs (TDSQL/TBase), Replication/Strong-Sync, Active-Active & 2-City 3-DC DR, Slow SQL Tuning, Physical/Logical Backup & PITR; familiar with OceanBase, TiDB, and Xinchuang (Kylin OS/Kunpeng)."
-          },
-          {
-            category: "Migration & Middleware",
-            items: "Kafka heterogeneous sync, DTS troubleshooting, 10B-row high-concurrency data extraction pipelines, ZooKeeper, HDFS."
-          },
-          {
-            category: "SRE & Networking",
-            items: "Python (multi-threaded tooling), Shell, AI-assisted automation, Linux tuning, iptables, LVS/F5, VPC & DNS governance; ISO20000/ISO22301 compliance and DR drill processes."
-          }
-        ],
-        sec4Title: "Education",
-        eduSchool: "Fuzhou University",
-        eduDegree: "Bachelor of Science (B.S.)"
-      }
-    };
-
-    let currentLang = "zh";
-    let isCompact = false;
-    let toastTimer = null;
-
-    function renderResume() {
-      const d = resumeData[currentLang];
-      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
-      document.title = d.pageTitle;
-
-      document.getElementById("uiEditionBadge").textContent = d.uiEditionBadge;
-      document.getElementById("densityLabel").textContent = isCompact ? d.uiDensityCompact : d.uiDensityStandard;
-      document.getElementById("uiCopyLabel").textContent = d.uiCopyLabel;
-      document.getElementById("uiPrintLabel").textContent = d.uiPrintLabel;
-
-      document.getElementById("resName").textContent = d.name;
-      document.getElementById("resRole").textContent = d.role;
-      document.getElementById("resLocation").textContent = d.location;
-      document.getElementById("resPhone").textContent = d.phone;
-      document.getElementById("resEmail").textContent = d.email;
-
-      document.getElementById("sec1Title").textContent = d.sec1Title;
-      document.getElementById("sec1Cards").innerHTML = d.highlights.map(item => `
-        <div class="highlight-card bg-slate-50/90 border border-slate-200/80 rounded-md p-2.5">
-          <div class="font-bold text-slate-900 mb-1 text-[13px]">${item.title}</div>
-          <p class="text-slate-700 text-[12.5px] leading-relaxed text-justify">${item.desc}</p>
-        </div>
-      `).join("");
-
-      document.getElementById("sec2Title").textContent = d.sec2Title;
-      document.getElementById("compName").textContent = d.compName;
-      document.getElementById("compRole").textContent = d.compRole;
-      document.getElementById("compPeriod").textContent = d.compPeriod;
-
-      document.getElementById("expStagesContainer").innerHTML = d.stages.map(stage => `
-        <div class="exp-stage">
-          <div class="stage-header flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1.5">
-            <h3 class="font-bold text-slate-900 text-[13.5px]">${stage.title}</h3>
-            <span class="text-xs font-medium text-slate-500 shrink-0">${stage.period}</span>
-          </div>
-          <ul class="bullet-list text-slate-700">
-            ${stage.bullets.map(b => `<li>${b}</li>`).join("")}
-          </ul>
-        </div>
-      `).join("");
-
-      document.getElementById("sec3Title").textContent = d.sec3Title;
-      document.getElementById("skillsContainer").innerHTML = d.skills.map(s => `
-        <div class="skill-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 bg-slate-50/70 border border-slate-200/70 rounded-md px-3 py-1.5">
-          <span class="font-bold text-blue-900 text-[13px] sm:w-36 shrink-0">${s.category}</span>
-          <span class="text-slate-700 text-[12.8px] leading-relaxed">${s.items}</span>
-        </div>
-      `).join("");
-
-      document.getElementById("sec4Title").textContent = d.sec4Title;
-      document.getElementById("eduSchool").textContent = d.eduSchool;
-      document.getElementById("eduDegree").textContent = d.eduDegree;
-
-      document.getElementById("btnLangZh").classList.toggle("active", currentLang === "zh");
-      document.getElementById("btnLangEn").classList.toggle("active", currentLang === "en");
-    }
-
-    function setLanguage(lang) {
-      currentLang = lang;
-      renderResume();
-    }
-
-    function toggleDensity() {
-      isCompact = !isCompact;
-      const sheet = document.getElementById("resumeSheet");
-      sheet.classList.toggle("mode-compact", isCompact);
-      sheet.classList.toggle("mode-standard", !isCompact);
-      renderResume();
-    }
-
-    function copyContact() {
-      const d = resumeData[currentLang];
-      const text = d.contactCopyText;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(d.toastPrefix + text));
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast(d.toastPrefix + text);
-      }
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      document.getElementById("toastText").textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
-    }
-
-    renderResume();
-  </script>
-</body>
-</html>
+              '<strong>Annual Server Decommissioning & Cloud Migration (FinOps):</strong> Directed annual physical server retirement across distributed DBs, ZooKeeper, Kafka,
