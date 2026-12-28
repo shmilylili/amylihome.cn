@@ -517,4 +517,171 @@
             title: "1. Core Billing Database Reliability, Cloud Migration & Data Pipeline Governance",
             period: "Jan 2021 – Present",
             bullets: [
-              '<strong>Annual Server Decommissioning & Cloud Migration (FinOps):</strong> Directed annual physical server retirement across distributed DBs, ZooKeeper, Kafka,
+              '<strong>Annual Server Decommissioning & Cloud Migration (FinOps):</strong> Directed annual physical server retirement across distributed DBs, ZooKeeper, Kafka, HDFS, and PowerDNS, reclaiming <span class="metric-highlight">1,000+</span> physical nodes over 5 years. Built gateway log analyzers and iptables traffic-isolation scripts to establish a 5-step SOP, converging <span class="metric-highlight">4,000–6,500+</span> endpoints per batch within <span class="metric-highlight">6 weeks</span> with zero outages.',
+              '<strong>Cross-Border Cloud Cutover:</strong> Led Hong Kong cluster cloud migration, resolving DTS cross-source sync alignment, legacy gateway compatibility, and post-cutover SQL execution plan/pushdown anomalies.',
+              '<strong>10B-Row Billing Data Extraction Pipeline (10x+ Faster):</strong> Developed and operated extraction pipelines from core billing DBs to big data platforms for <span class="metric-highlight">300+</span> reconciliation and reporting jobs (peak <span class="metric-highlight">10B rows</span>/table). Implemented Python multi-threaded extraction, automated data checks, one-click reruns, and lag alerts, reducing runtime from hours to <span class="metric-highlight">~15 minutes</span>.',
+              '<strong>Multi-Engine Governance & Heterogeneous Sync:</strong> Operated TBase and TDSQL 2.0/3.0 clusters, driving slow SQL root-cause governance, high-traffic protection, and Kafka-based heterogeneous migrations; continuously built AI-assisted diagnostic scripts.'
+            ]
+          },
+          {
+            title: "2. Distributed Database (TDSQL) Financial-Grade Architecture, DR & Reliability",
+            period: "Oct 2016 – Dec 2020",
+            bullets: [
+              '<strong>HA Architecture & Multi-Tenant Reliability:</strong> Partnered with R&D to eliminate version-conflict risks in multi-tenant and scaling scenarios via runtime/package directory separation, version-consistency switches, and a comprehensive backup/PITR protection framework.',
+              '<strong>Financial DR Drills & Proactive Inspection:</strong> Designed Active-Active and 2-City 3-DC DR architectures for <span class="metric-highlight">20+</span> banking, securities, insurance, and government clients. Addressed private cloud operational risks (<span class="metric-highlight">65%</span> audit risk rate) by instituting regular proactive inspections and zero-downtime switchover drills (e.g., Jingu Bank core DB), significantly reducing production incidents.',
+              '<strong>Standardization & Engineering Enablement:</strong> Authored deployment standards, escalation runbooks, and tiered certification frameworks, training and certifying <span class="metric-highlight">~1,000</span> operations and delivery engineers.'
+            ]
+          },
+          {
+            title: "3. Cloud Database Launch, ISO Business Continuity & Capacity FinOps",
+            period: "Apr 2014 – Oct 2016",
+            bullets: [
+              '<strong>ISO Triple Certification & DR Framework:</strong> Led distributed DB public cloud operations; served as core owner for Financial Cloud <span class="metric-highlight">ISO9001 / ISO20000 / ISO22301</span> certifications, independently authoring BCM/DR documentation and live drills—making the platform the first certified cloud vendor in China (<span class="metric-highlight">BG President Award</span>).',
+              '<strong>Capacity Modeling & Security Compliance:</strong> Managed department-level server, network, and leased-line planning, 2015–2017 OPEX budgeting, annual hardware retirement, and password vault security governance.'
+            ]
+          }
+        ],
+        earlyExpTitle: "Earlier Experience",
+        earlyExpRange: "Jul 2006 – Mar 2014",
+        earlyExperiences: [
+          { company: "Tencent", role: "Network Platform Dept. · Monitoring Center", period: "Oct 2011 – Mar 2014" },
+          { company: "Shenzhen Anluo Technology Co., Ltd.", role: "General Security Dept. · Senior Security Engineer", period: "Aug 2010 – Oct 2011" },
+          { company: "Fuzhou Hengke", role: "Academic Dept. · Lecturer", period: "Jun 2009 – Jul 2010" },
+          { company: "Fukang Pharmaceutical", role: "Chemical Synthesis Workshop · Production Management", period: "Jul 2006 – Nov 2008" }
+        ],
+        sec3Title: "Core Technical Stack",
+        skills: [
+          {
+            category: "Database & HA",
+            items: "MySQL ecosystem, Distributed DBs (TDSQL/TBase), Replication/Strong-Sync, Active-Active & 2-City 3-DC DR, Slow SQL Tuning, Physical/Logical Backup & PITR; familiar with OceanBase, TiDB, and Xinchuang (Kylin OS/Kunpeng)."
+          },
+          {
+            category: "Migration & Middleware",
+            items: "Kafka heterogeneous sync, DTS troubleshooting, 10B-row high-concurrency data extraction pipelines, ZooKeeper, HDFS."
+          },
+          {
+            category: "SRE & Networking",
+            items: "Python (multi-threaded tooling), Shell, AI-assisted automation, Linux tuning, iptables, LVS/F5, VPC & DNS governance; ISO20000/ISO22301 compliance and DR drill processes."
+          }
+        ],
+        sec4Title: "Education",
+        eduSchool: "Fuzhou University",
+        eduDegree: "Bachelor of Science (B.S.)"
+      }
+    };
+
+    let currentLang = "zh";
+    let isCompact = false;
+    let toastTimer = null;
+
+    function renderResume() {
+      const d = resumeData[currentLang];
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      document.title = d.pageTitle;
+
+      document.getElementById("uiEditionBadge").textContent = d.uiEditionBadge;
+      document.getElementById("densityLabel").textContent = isCompact ? d.uiDensityCompact : d.uiDensityStandard;
+      document.getElementById("uiCopyLabel").textContent = d.uiCopyLabel;
+      document.getElementById("uiPrintLabel").textContent = d.uiPrintLabel;
+
+      document.getElementById("resName").textContent = d.name;
+      document.getElementById("resRole").textContent = d.role;
+      document.getElementById("resLocation").textContent = d.location;
+      document.getElementById("resPhone").textContent = d.phone;
+      document.getElementById("resEmail").textContent = d.email;
+
+      document.getElementById("sec1Title").textContent = d.sec1Title;
+      document.getElementById("sec1Cards").innerHTML = d.highlights.map(item => `
+        <div class="highlight-card bg-slate-50/90 border border-slate-200/80 rounded-md p-2.5">
+          <div class="font-bold text-slate-900 mb-1 text-[13px]">${item.title}</div>
+          <p class="text-slate-700 text-[12.5px] leading-relaxed text-justify">${item.desc}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("sec2Title").textContent = d.sec2Title;
+      document.getElementById("compName").textContent = d.compName;
+      document.getElementById("compRole").textContent = d.compRole;
+      document.getElementById("compPeriod").textContent = d.compPeriod;
+
+      document.getElementById("expStagesContainer").innerHTML = d.stages.map(stage => `
+        <div class="exp-stage">
+          <div class="stage-header flex flex-col sm:flex-row sm:items-center sm:justify-between mb-1.5">
+            <h3 class="font-bold text-slate-900 text-[13.5px]">${stage.title}</h3>
+            <span class="text-xs font-medium text-slate-500 shrink-0">${stage.period}</span>
+          </div>
+          <ul class="bullet-list text-slate-700">
+            ${stage.bullets.map(b => `<li>${b}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+
+      document.getElementById("earlyExpTitle").textContent = d.earlyExpTitle;
+      document.getElementById("earlyExpRange").textContent = d.earlyExpRange;
+      document.getElementById("earlyExpContainer").innerHTML = d.earlyExperiences.map(item => `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 text-[12.2px] text-slate-600">
+          <div>
+            <span class="font-semibold text-slate-800">${item.company}</span>
+            <span class="text-slate-300 mx-1.5">｜</span>
+            <span>${item.role}</span>
+          </div>
+          <span class="text-[11.5px] text-slate-500 shrink-0">${item.period}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("sec3Title").textContent = d.sec3Title;
+      document.getElementById("skillsContainer").innerHTML = d.skills.map(s => `
+        <div class="skill-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 bg-slate-50/70 border border-slate-200/70 rounded-md px-3 py-1.5">
+          <span class="font-bold text-blue-900 text-[13px] sm:w-36 shrink-0">${s.category}</span>
+          <span class="text-slate-700 text-[12.8px] leading-relaxed">${s.items}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("sec4Title").textContent = d.sec4Title;
+      document.getElementById("eduSchool").textContent = d.eduSchool;
+      document.getElementById("eduDegree").textContent = d.eduDegree;
+
+      document.getElementById("btnLangZh").classList.toggle("active", currentLang === "zh");
+      document.getElementById("btnLangEn").classList.toggle("active", currentLang === "en");
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      renderResume();
+    }
+
+    function toggleDensity() {
+      isCompact = !isCompact;
+      const sheet = document.getElementById("resumeSheet");
+      sheet.classList.toggle("mode-compact", isCompact);
+      sheet.classList.toggle("mode-standard", !isCompact);
+      renderResume();
+    }
+
+    function copyContact() {
+      const d = resumeData[currentLang];
+      const text = d.contactCopyText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(d.toastPrefix + text));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(d.toastPrefix + text);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    renderResume();
+  </script>
+</body>
+</html>
